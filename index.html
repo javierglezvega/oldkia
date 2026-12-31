@@ -933,7 +933,7 @@ function send(){
   setTimeout(()=>{tune();$("#tNew").textContent="Enviar otro mensaje";$("#tNew").hidden=false;msg("Mensaje listo","Compartir",()=>share(url));share(url)},800);
 }
 function share(url){
-  const text="¡Hola! Soy "+name.trim()+". Te he escrito un SMS como los de antes 📱";
+  const text="¡Hola! Soy "+name.trim()+", ¡te he escrito un SMS como los de antes!";
   $("#url").value=url;
   $("#bWa").href="https://wa.me/?text="+encodeURIComponent(text+"\n"+url);
   $("#bShare").hidden=!navigator.share;
