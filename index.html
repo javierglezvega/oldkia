@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #2f6f7a;outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12px}
 .tools button{background:none;border:0;color:inherit;padding:4px;text-decoration:underline;text-underline-offset:3px}
-#phone{width:min(440px,100%,max(280px,43dvh))}
+#phone{width:min(440px,100%,max(280px,42dvh))}
 #kb{position:fixed;left:-200px;top:0;width:10px;opacity:0;font-size:16px}
 main{min-height:100vh}
 footer{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;padding-bottom:10px}
@@ -45,6 +45,7 @@ footer button{background:none;border:0;color:inherit;padding:8px;text-decoration
 #sheet p{margin:0;line-height:1.4}
 #sheet button,#sheet a{border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:12px;text-align:center;text-decoration:none}
 #url{width:100%;font:12px ui-monospace,monospace;background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+.by{margin:6px 0 0;font-size:11px;letter-spacing:.04em;opacity:.7}
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh}
@@ -469,10 +470,7 @@ body{margin:0;min-height:100vh}
     <radialGradient id="Degradado_sin_nombre_571-15" data-name="Degradado sin nombre 571" cx="103.45" cy="418.53" fx="103.45" fy="418.53" gradientTransform="translate(126.75 85.63) rotate(22.06) scale(1 .76)" xlink:href="#Degradado_sin_nombre_571"/>
     <radialGradient id="Degradado_sin_nombre_571-16" data-name="Degradado sin nombre 571" cx="180" cy="394.38" fx="180" fy="394.38" gradientTransform="translate(1.99 167.41) rotate(.51) scale(1 .57)" xlink:href="#Degradado_sin_nombre_571"/>
   </defs>
-  <g id="sombra">
-    <rect class="cls-2" width="360" height="760"/>
-    <rect class="cls-3" width="360" height="760"/>
-  </g>
+  <g id="sombra"><defs><filter id="blur-amb" x="-60%" y="-200%" width="220%" height="500%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/></filter><filter id="blur-mid" x="-60%" y="-200%" width="220%" height="500%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter><filter id="blur-near" x="-60%" y="-200%" width="220%" height="500%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M293.79,52.31c-14.79-9.61-31.59-14.5-113.79-14.5s-99,4.89-113.79,14.5c-21.87,14.21-29.41,123.63-29.41,270.49s18.67,320.51,24.27,346.65c5.6,26.14,31.12,29.88,43.57,31.12,12.45,1.25,38.69,3.11,75.36,3.11s62.91-1.86,75.36-3.11c12.45-1.24,37.97-4.98,43.57-31.12,5.6-26.14,24.27-199.79,24.27-346.65S315.66,66.52,293.79,52.31Z" transform="translate(-7 9)" fill="#1d2b2e" opacity=".26" filter="url(#blur-amb)"/><ellipse cx="177" cy="704" rx="106" ry="9" fill="#14201f" opacity=".42" filter="url(#blur-mid)"/><ellipse cx="180" cy="702" rx="80" ry="4" fill="#0d1716" opacity=".5" filter="url(#blur-near)"/></g>
   <g id="fondo_azul">
     <path class="cls-43" d="M293.79,52.31c-14.79-9.61-31.59-14.5-113.79-14.5s-99,4.89-113.79,14.5c-21.87,14.21-29.41,123.63-29.41,270.49s18.67,320.51,24.27,346.65c5.6,26.14,31.12,29.88,43.57,31.12,12.45,1.25,38.69,3.11,75.36,3.11s62.91-1.86,75.36-3.11c12.45-1.24,37.97-4.98,43.57-31.12,5.6-26.14,24.27-199.79,24.27-346.65S315.66,66.52,293.79,52.31Z"/>
     <path class="cls-22" d="M293.79,52.31c-14.79-9.61-31.59-14.5-113.79-14.5s-99,4.89-113.79,14.5c-21.87,14.21-29.41,123.63-29.41,270.49s18.67,320.51,24.27,346.65c5.6,26.14,31.12,29.88,43.57,31.12,12.45,1.25,38.69,3.11,75.36,3.11s62.91-1.86,75.36-3.11c12.45-1.24,37.97-4.98,43.57-31.12,5.6-26.14,24.27-199.79,24.27-346.65S315.66,66.52,293.79,52.31Z"/>
@@ -696,7 +694,7 @@ body{margin:0;min-height:100vh}
     <div id="glass"><canvas id="lcd" width="720" height="504" role="img" aria-label="Pantalla del móvil"></canvas></div>
 </div>
 <div id="say" aria-live="polite"></div>
-<footer><button id="tKb">Usar mi teclado</button><button id="tNew" hidden>Escribir tu propio mensaje</button></footer>
+<footer><button id="tKb">Usar mi teclado</button><button id="tNew" hidden>Escribir tu propio mensaje</button><p class="by">Un proyecto de @javierglezvega</p></footer>
 </main>
 <input id="kb" autocomplete="off" aria-label="Texto del mensaje">
 <div id="sheet" hidden><div role="dialog" aria-label="Compartir mensaje">
@@ -857,16 +855,20 @@ function draw(){
   cx.fillStyle="#88ce9b";cx.fillRect(0,0,W*S,H*S);
   const v=view;
   if(v.n==="msg"){const L=wrap(v.text).slice(0,4);L.forEach((l,i)=>center(l,Math.max(1,34-L.length*7)+i*14));if(v.ok)soft(v.ok)}
-  else if(v.n==="name"){title("Tu nombre");text(name,4,27);if(blink)px(4+width(name)+1,27,1,11);soft("OK")}
+  else if(v.n==="name"){center("Firma tu SMS",3);center("con tu nombre:",17);text(name,Math.floor((W-width(name))/2),40);if(blink)px(Math.floor((W+width(name))/2)+1,40,1,11);soft("Enviar")}
   else if(v.n==="write"){
     title(MODES[mode],draft.length+"/160");
     wrap(draft).slice(-3).forEach((l,i,a)=>{text(l,0,15+i*14);if(i===a.length-1&&blink)px(l?width(l)+1:0,15+i*14,1,11)});
+    if(!draft)text("Escribe tu SMS",3,15);
     px(0,69,W,1);soft("Enviar");
   }
   else if(v.n==="read"){
     title(got.n.toUpperCase(),"",true);
     const L=wrap(got.m);
-    L.slice(v.top,v.top+3).forEach((l,i)=>text(l,0,16+i*14));
+    let left=v.shown;
+    const seen=L.map(l=>{const part=l.slice(0,Math.max(0,left));left-=l.length;return part});
+    seen.slice(v.top,v.top+3).forEach((l,i)=>text(l,0,16+i*14));
+    if(!v.done)return;
     if(L.length>3){px(118,15,1,52);px(117,15+Math.round(36*v.top/(L.length-3)),3,16)}
     soft("Responder");
   }
@@ -876,19 +878,38 @@ function go(v){
   view=v;last.k=null;
   const typing=v.n==="name"||v.n==="write";
   $("#tKb").hidden=!typing;if(!typing)$("#kb").blur();else $("#kb").value=field().v;
-  $("#say").textContent=v.n==="msg"?v.text:v.n==="read"?"Mensaje de "+got.n+": "+got.m:v.n==="name"?"Escribe tu nombre":"Escribe tu mensaje";
+  $("#say").textContent=v.n==="msg"?v.text:v.n==="read"?"Mensaje de "+got.n+": "+got.m:v.n==="name"?"Firma tu SMS con tu nombre":"Escribe tu mensaje";
   draw();
 }
 const msg=(text,ok,then)=>go({n:"msg",text,ok,then});
+/* el mensaje aparece letra a letra; si no cabe, la pantalla va subiendo */
+function read(){
+  const v={n:"read",top:0,shown:0,done:false},L=wrap(got.m),total=L.join("").length;
+  go(v);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return finish(v);
+  const step=()=>{
+    if(view!==v||v.done)return;
+    v.shown++;
+    let n=0,line=0;while(line<L.length-1&&v.shown>n+L[line].length){n+=L[line].length;line++}
+    v.top=Math.max(0,line-2);
+    const c=L[line][v.shown-n-1];
+    if(c&&c!==" "&&v.shown%2)beep(1800,.012);
+    draw();
+    if(v.shown>=total)return finish(v);
+    setTimeout(step,".!?".includes(c)?260:c===","?160:55);
+  };
+  setTimeout(step,350);
+}
+function finish(v){v.shown=Infinity;v.done=true;v.top=Math.max(0,wrap(got.m).length-3);if(wrap(got.m).length>3&&matchMedia("(prefers-reduced-motion:reduce)").matches)v.top=0;draw()}
 function compose(){
   got=null;draft="";$("#tNew").hidden=true;$("#sheet").hidden=true;
   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
-  go({n:"name"});
+  go({n:"write"});
 }
 function start(){
   got=location.hash?dec(location.hash.slice(1)):null;
   $("#sheet").hidden=true;$("#tNew").hidden=!location.hash;
-  if(got){msg("Tienes un\nmensaje de\n"+got.n,"Leer",()=>go({n:"read",top:0}));tune()}
+  if(got){msg("Tienes un\nmensaje de\n"+got.n,"Leer",read);tune()}
   else if(location.hash)msg("Este enlace\nno funciona","OK",compose);
   else compose();
 }
@@ -925,20 +946,20 @@ function type(k){
 function ok(){
   const v=view;
   if(v.n==="msg"){if(v.then)v.then()}
-  else if(v.n==="name"){if(name.trim())go({n:"write"})}
-  else if(v.n==="write"){if(draft.trim())send()}
-  else if(v.n==="read")compose();
+  else if(v.n==="name"){if(name.trim())send()}
+  else if(v.n==="write"){if(draft.trim())go({n:"name"})}
+  else if(v.n==="read"){v.done?compose():finish(v)}
 }
 function clear(){
   const f=field();last.k=null;
   if(f&&f.v.length)f.set(f.v.slice(0,-1));
-  else if(view.n==="write")go({n:"name"});
+  else if(view.n==="name")go({n:"write"});
 }
 function press(k){
   if(!$("#sheet").hidden)return;
   flash(k);beep(/\d/.test(k)?1100+40*+k:900);
   if(k==="ok")ok();else if(k==="c")clear();
-  else if(k==="up"||k==="down"){if(view.n==="read")view.top=Math.max(0,Math.min(view.top+(k==="up"?-1:1),wrap(got.m).length-3))}
+  else if(k==="up"||k==="down"){if(view.n==="read"&&view.done)view.top=Math.max(0,Math.min(view.top+(k==="up"?-1:1),wrap(got.m).length-3))}
   else type(k);
   const f=field();if(f)$("#kb").value=f.v;
   draw();
