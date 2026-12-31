@@ -916,7 +916,7 @@ function compose(){
 }
 function start(){
   got=location.hash?dec(location.hash.slice(1)):null;
-  $("#sheet").hidden=true;$("#tNew").hidden=!location.hash;
+  $("#sheet").hidden=true;$("#tNew").textContent="Escribir tu propio mensaje";$("#tNew").hidden=!location.hash;
   if(got){msg("Tienes un\nmensaje de\n"+got.n,"Leer",read);tune()}
   else if(location.hash)msg("Este enlace\nno funciona","OK",compose);
   else compose();
@@ -924,7 +924,8 @@ function start(){
 function send(){
   const url=location.href.split("#")[0]+"#"+enc([name.trim(),draft.trim()]);
   msg("Enviando...");
-  setTimeout(()=>{tune();msg("Mensaje listo","Compartir",()=>share(url));share(url)},800);
+  $("#tNew").hidden=true;
+  setTimeout(()=>{tune();$("#tNew").textContent="Enviar otro mensaje";$("#tNew").hidden=false;msg("Mensaje listo","Compartir",()=>share(url));share(url)},800);
 }
 function share(url){
   const text="Tienes un SMS de "+name.trim();
