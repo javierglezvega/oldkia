@@ -871,7 +871,9 @@ function draw(){
   else if(v.n==="name"){center("Firma tu SMS",3);center("con tu nombre:",17);text(name,Math.floor((W-width(name))/2),40);if(blink)px(Math.floor((W+width(name))/2)+1,40,1,11);soft("Enviar")}
   else if(v.n==="write"){
     title(MODES[mode],draft.length+"/160");
-    wrap(draft).slice(-3).forEach((l,i,a)=>{text(l,0,15+i*14);if(i===a.length-1&&blink)px(l?width(l)+1:0,15+i*14,1,11)});
+    const L=wrap(draft),max=Math.max(0,L.length-3),up=Math.min(v.up||0,max),from=max-up;
+    L.slice(from,from+3).forEach((l,i,a)=>{text(l,0,15+i*14);if(!up&&i===a.length-1&&blink)px(l?width(l)+1:0,15+i*14,1,11)});
+    if(max){px(118,15,1,52);px(117,15+Math.round(36*from/max),3,16)}
     if(!draft)text("Escribe tu SMS",3,15);
     px(0,69,W,1);soft("Enviar");
   }
@@ -946,7 +948,7 @@ $("#bClose").onclick=()=>{$("#sheet").hidden=true};
 /* ---------- teclas ---------- */
 const MODES=["Abc","abc","ABC","123"];
 const CH={1:".,?!1¿¡",2:"abc2á",3:"def3é",4:"ghi4í",5:"jkl5",6:"mno6ñó",7:"pqrs7",8:"tuv8úü",9:"wxyz9",0:" 0","*":"*+-/()'\":;@=€%_<>"};
-const field=()=>view.n==="write"?{v:draft,max:160,set:x=>draft=x}:view.n==="name"?{v:name,max:12,set:x=>name=x}:null;
+const field=()=>view.n==="write"?{v:draft,max:160,set:x=>{draft=x;view.up=0}}:view.n==="name"?{v:name,max:12,set:x=>name=x}:null;
 const caseOf=(c,before)=>mode===2||(mode===0&&/(^|[.?!¿¡]\s*)$/.test(before))?c.toUpperCase():c;
 function type(k){
   const f=field();if(!f)return;
@@ -973,7 +975,7 @@ function press(k){
   if(!$("#sheet").hidden)return;
   flash(k);beep(/\d/.test(k)?1100+40*+k:900);
   if(k==="ok")ok();else if(k==="c")clear();
-  else if(k==="up"||k==="down"){if(view.n==="read"&&view.done)view.top=Math.max(0,Math.min(view.top+(k==="up"?-1:1),wrap(got.m).length-3))}
+  else if(k==="up"||k==="down"){if(view.n==="write")view.up=Math.max(0,Math.min((view.up||0)+(k==="up"?1:-1),wrap(draft).length-3));if(view.n==="read"&&view.done)view.top=Math.max(0,Math.min(view.top+(k==="up"?-1:1),wrap(got.m).length-3))}
   else type(k);
   const f=field();if(f)$("#kb").value=f.v;
   draw();
@@ -1002,9 +1004,9 @@ addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("button,a")&&(e.key==="Enter"||e.key===" "))return;
   const own=e.target===$("#kb");
   if(e.key==="Enter"){e.preventDefault();press("ok")}
+  else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();press(e.key==="ArrowUp"?"up":"down")}
   else if(own)return;
   else if(e.key==="Backspace"||e.key==="Escape"){e.preventDefault();press("c")}
-  else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();press(e.key==="ArrowUp"?"up":"down")}
   else if(e.key.length===1){const f=field();if(f&&allowed(e.key)&&f.v.length<f.max){e.preventDefault();f.set(f.v+e.key);last.k=null;beep();draw()}}
 });
 $("#kb").addEventListener("input",e=>{const f=field();if(f){f.set([...e.target.value].filter(allowed).join("").slice(0,f.max));draw()}});
